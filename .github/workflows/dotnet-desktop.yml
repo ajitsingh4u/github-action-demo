@@ -71,3 +71,16 @@ jobs:
         with:
           name: ConsoleApp4-windows
           path: ./publish
+
+  run-windows-app:
+    runs-on: windows-latest
+    needs: build
+    steps:
+      - name: Download published app
+        uses: actions/download-artifact@v4
+        with:
+          name: ConsoleApp4-windows
+          path: ./publish
+
+      - name: Run console app
+        run: .\publish\ConsoleApp4.exe
