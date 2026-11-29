@@ -62,3 +62,12 @@ jobs:
 
       - name: Build
         run: dotnet build ConsoleApp4/ConsoleApp4.csproj --configuration Release --no-restore
+
+      - name: Publish for Windows
+        run: dotnet publish ConsoleApp4/ConsoleApp4.csproj --configuration Release --runtime win-x64 --self-contained true --output ./publish
+
+      - name: Upload published app
+        uses: actions/upload-artifact@v4
+        with:
+          name: ConsoleApp4-windows
+          path: ./publish
